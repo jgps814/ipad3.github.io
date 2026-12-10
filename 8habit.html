@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>每天要堅持的 8 個英語習慣｜記憶心智圖</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --center-bg: linear-gradient(135deg, #1d4ed8, #2563eb);
+
+      --c1: #0ea5e9; /* 藍：大腦調頻 */
+      --c1-soft: #e0f2fe;
+      --c2: #8b5cf6; /* 紫：感官發音 */
+      --c2-soft: #ede9fe;
+      --c3: #10b981; /* 綠：思維造句 */
+      --c3-soft: #d1fae5;
+      --c4: #f59e0b; /* 橘：開口實戰 */
+      --c4-soft: #fef3c7;
+
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      background: #dbeafe;
+      color: #1d4ed8;
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .brand h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:hover {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+    }
+
+    .btn.active {
+      background: #1d4ed8;
+      color: #fff;
+      border-color: #1d4ed8;
+    }
+
+    /* Mnemonic Banner */
+    .mnemonic-bar {
+      max-width: 1240px;
+      margin: 18px auto 0;
+      padding: 0 20px;
+    }
+
+    .mnemonic-card {
+      background: linear-gradient(90deg, #eff6ff 0%, #f5f3ff 50%, #ecfdf5 100%);
+      border: 1px solid #dbeafe;
+      border-radius: var(--radius);
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .mnemonic-text {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.95rem;
+    }
+
+    .mnemonic-tag {
+      background: #1d4ed8;
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .progress-pill {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #0f766e;
+      background: #ccfbf1;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1240px;
+      margin: 18px auto 40px;
+      padding: 0 20px;
+    }
+
+    /* Mind Map View */
+    .mindmap-wrapper {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      padding: 24px;
+      position: relative;
+      overflow-x: auto;
+    }
+
+    .mindmap-canvas {
+      position: relative;
+      min-width: 980px;
+      height: 680px;
+      margin: 0 auto;
+    }
+
+    svg.connections {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .node {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .center-node {
+      left: 50%;
+      top: 50%;
+      width: 210px;
+      padding: 20px 18px;
+      border-radius: 22px;
+      background: var(--center-bg);
+      color: #fff;
+      text-align: center;
+      box-shadow: 0 16px 32px rgba(37, 99, 235, 0.28);
+      z-index: 5;
+    }
+
+    .center-node .sub {
+      font-size: 0.78rem;
+      opacity: 0.88;
+      margin-bottom: 4px;
+    }
+
+    .center-node h2 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .branch-node {
+      padding: 10px 16px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      box-shadow: var(--shadow);
+      z-index: 4;
+      white-space: nowrap;
+      border: 2px solid transparent;
+    }
+
+    .habit-node {
+      width: 235px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 14px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+      z-index: 4;
+      text-align: left;
+    }
+
+    .habit-node:hover {
+      transform: translate(-50%, -53%);
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.12);
+    }
+
+    .habit-node.selected {
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.18), 0 12px 24px rgba(15, 23, 42, 0.12);
+    }
+
+    .habit-node.done {
+      background: #f8fafc;
+    }
+
+    .habit-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .habit-num {
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .habit-check {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 2px solid #cbd5e1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      color: transparent;
+      background: #fff;
+      flex-shrink: 0;
+    }
+
+    .habit-node.done .habit-check {
+      background: #10b981;
+      border-color: #10b981;
+      color: #fff;
+    }
+
+    .habit-keyword {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .habit-brief {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.4;
+      transition: filter 0.2s ease;
+    }
+
+    body.recall-mode .habit-node:not(.revealed) .habit-brief {
+      filter: blur(5px);
+      user-select: none;
+    }
+
+    /* Color themes per group */
+    .g1 { border-color: var(--c1); }
+    .g1.branch-node { background: var(--c1-soft); color: #0369a1; }
+    .g1 .habit-num { background: var(--c1-soft); color: #0369a1; }
+
+    .g2 { border-color: var(--c2); }
+    .g2.branch-node { background: var(--c2-soft); color: #6d28d9; }
+    .g2 .habit-num { background: var(--c2-soft); color: #6d28d9; }
+
+    .g3 { border-color: var(--c3); }
+    .g3.branch-node { background: var(--c3-soft); color: #047857; }
+    .g3 .habit-num { background: var(--c3-soft); color: #047857; }
+
+    .g4 { border-color: var(--c4); }
+    .g4.branch-node { background: var(--c4-soft); color: #b45309; }
+    .g4 .habit-num { background: var(--c4-soft); color: #b45309; }
+
+    /* Detail Drawer / Panel below mind map */
+    .detail-panel {
+      margin-top: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .detail-main {
+      flex: 1 1 560px;
+    }
+
+    .detail-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .detail-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .detail-original {
+      font-size: 1rem;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .detail-tip {
+      font-size: 0.9rem;
+      color: var(--muted);
+      background: #f8fafc;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border-left: 4px solid #3b82f6;
+    }
+
+    .detail-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    /* List / Card View */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .group-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      border-top: 5px solid var(--c1);
+    }
+
+    .group-card.g2 { border-top-color: var(--c2); }
+    .group-card.g3 { border-top-color: var(--c3); }
+    .group-card.g4 { border-top-color: var(--c4); }
+
+    .group-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .list-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .list-item:last-child { margin-bottom: 0; }
+    .list-item:hover { background: #f8fafc; }
+
+    .list-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+      font-weight: 800;
+    }
+
+    .list-item-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      transition: filter 0.2s ease;
+    }
+
+    body.recall-mode .list-item:not(.revealed) .list-item-desc {
+      filter: blur(5px);
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 768px) {
+      header { padding: 12px 16px; }
+      .brand h1 { font-size: 1.05rem; }
+      .mindmap-wrapper { padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="brand-badge">第 7～8 週鞏固</span>
+      <h1>每天要堅持的 8 個英語習慣</h1>
+    </div>
+    <div class="controls">
+      <button class="btn active" id="btnMindmap">🧠 心智圖模式</button>
+      <button class="btn" id="btnCards">🗂️ 分類記憶卡</button>
+      <button class="btn" id="btnRecall">👁️ 遮罩背誦模式</button>
+      <button class="btn" id="btnReset">🔄 重置今日打卡</button>
+    </div>
+  </header>
+
+  <section class="mnemonic-bar">
+    <div class="mnemonic-card">
+      <div class="mnemonic-text">
+        <span class="mnemonic-tag">4 步驟超好記口訣</span>
+        <span><strong>① 調頻提問</strong>（右腦進頻道＋英語問問題）→ <strong>② 耳嘴練音</strong>（耳嘴連動＋隨時練發音）→ <strong>③ 畫面拼詞</strong>（聲畫連結＋拼湊造義）→ <strong>④ 自言溝通</strong>（自言描述＋真實對話）</span>
+      </div>
+      <div class="progress-pill" id="progressPill">今日完成：0 / 8</div>
+    </div>
+  </section>
+
+  <main>
+    <!-- Mind Map View -->
+    <section id="mindmapView">
+      <div class="mindmap-wrapper">
+        <div class="mindmap-canvas" id="mindmapCanvas">
+          <svg class="connections" id="svgLines" viewBox="0 0 1160 680" preserveAspectRatio="none"></svg>
+          <div class="node center-node">
+            <div class="sub">第 7～8 週整合訓練</div>
+            <h2>每天堅持的<br />8 個英語習慣</h2>
+          </div>
+          <!-- Branches & Habits rendered by JS -->
+        </div>
+      </div>
+
+      <div class="detail-panel" id="detailPanel">
+        <div class="detail-main">
+          <div class="detail-meta">
+            <span class="habit-num" id="detailBadge" style="background:#dbeafe;color:#1d4ed8;">習慣 1</span>
+            <h3 class="detail-title" id="detailTitle">右腦調頻</h3>
+          </div>
+          <p class="detail-original" id="detailOriginal">用自己的右腦，調整每天進入英語頻道。</p>
+          <div class="detail-tip" id="detailTip">💡 記憶小撇步：每天起床或通勤時，先在心裡按一下「英語開關」，暫時不逐字翻譯，直接感受語氣與節奏。</div>
+        </div>
+        <div class="detail-actions">
+          <button class="btn" id="detailCheckBtn">⬜ 標記今日已完成</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cards View -->
+    <section id="cardsView" class="hidden">
+      <div class="cards-grid" id="cardsGrid"></div>
+    </section>
+  </main>
+
+  <script>
+    const groups = [
+      {
+        id: "g1",
+        title: "① 大腦調頻與提問",
+        bx: 330, by: 165,
+        habits: [
+          {
+            num: 1,
+            keyword: "右腦調頻",
+            brief: "每天進入英語頻道",
+            original: "習慣 1：用自己的右腦，調整每天進入英語頻道。",
+            tip: "每天固定一個啟動儀式（例如戴上耳機聽一段英文），告訴大腦「現在切換到英語模式」，用整體感覺而非死背文法。",
+            x: 135, y: 85
+          },
+          {
+            num: 2,
+            keyword: "英語提問",
+            brief: "想到問題就用英語問",
+            original: "習慣 2：想到問題，必須用英語去問。",
+            tip: "遇到不懂的事或腦中冒出疑問（Why / How / What...），先試著用簡單的英語問出來，培養英語思考反射。",
+            x: 135, y: 235
+          }
+        ]
+      },
+      {
+        id: "g2",
+        title: "② 耳嘴感官與發音",
+        bx: 330, by: 515,
+        habits: [
+          {
+            num: 3,
+            keyword: "耳嘴連動",
+            brief: "聽時感覺說、說時仔細聽",
+            original: "習慣 3：不斷注意自己的耳朵和嘴巴之間的關係。聽到英語時，嘴巴要感覺怎麼說。開口說話時，耳朵要好好聽自己嘴巴所發出的聲音。",
+            tip: "建立「聽 → 嘴型微動 → 聽自己聲音修正」的雙向迴路，像在對音準一樣調整語調。",
+            x: 135, y: 435
+          },
+          {
+            num: 8,
+            keyword: "隨時練音",
+            brief: "隨時隨地開口練習發音",
+            original: "習慣 8：隨時開口練習發音。",
+            tip: "利用洗澡、走路、等電梯的零碎時間，小聲唸幾個難發的音或連音，讓口腔肌肉記住英語的發聲位置。",
+            x: 135, y: 590
+          }
+        ]
+      },
+      {
+        id: "g3",
+        title: "③ 畫面連結與拼詞",
+        bx: 830, by: 165,
+        habits: [
+          {
+            num: 4,
+            keyword: "聲畫連結",
+            brief: "聲音直連腦中畫面與感覺",
+            original: "習慣 4：把英語聲音直接連結到腦海中的畫面和感覺。",
+            tip: "聽到 apple 不要想「蘋果」兩個中文字，而是直接浮現紅脆的畫面與咬下去的感覺，跳過中文翻譯！",
+            x: 1025, y: 85
+          },
+          {
+            num: 5,
+            keyword: "拼詞造義",
+            brief: "每天用英語拼湊詞創造含義",
+            original: "習慣 5：每天用英語拼湊詞，創造含義。",
+            tip: "別怕單字少！把已經會的字像積木一樣組合起來（例如用簡單字解釋複雜概念），重點是「傳達出意思」。",
+            x: 1025, y: 235
+          }
+        ]
+      },
+      {
+        id: "g4",
+        title: "④ 自言自語與實戰",
+        bx: 830, by: 515,
+        habits: [
+          {
+            num: 6,
+            keyword: "自言描述",
+            brief: "自言自語描述環境與想像對話",
+            original: "習慣 6：不斷用自言自語描述環境，想像對話等。",
+            tip: "眼睛看到什麼就用英文唸出來（如：The coffee is hot.），或在腦中預演跟外國朋友聊天的情境。",
+            x: 1025, y: 435
+          },
+          {
+            num: 7,
+            keyword: "真實溝通",
+            brief: "每天開口進行真實溝通",
+            original: "習慣 7：每天用英語開口說話，進行真實溝通。",
+            tip: "找語言夥伴、老師、AI 語音或身邊朋友實際對話，把前面 6 個習慣真正用在有來有往的互動中。",
+            x: 1025, y: 590
+          }
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = "english_8_habits_done_v1";
+    let doneSet = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+    let selectedNum = 1;
+
+    const canvas = document.getElementById("mindmapCanvas");
+    const svg = document.getElementById("svgLines");
+    const cardsGrid = document.getElementById("cardsGrid");
+
+    function saveDone() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...doneSet]));
+      updateProgress();
+    }
+
+    function updateProgress() {
+      document.getElementById("progressPill").textContent = `今日完成：${doneSet.size} / 8`;
+    }
+
+    function getHabitByNum(num) {
+      for (const g of groups) {
+        for (const h of g.habits) {
+          if (h.num === num) return { group: g, habit: h };
+        }
+      }
+      return null;
+    }
+
+    function selectHabit(num) {
+      selectedNum = num;
+      const found = getHabitByNum(num);
+      if (!found) return;
+      const { group, habit } = found;
+
+      document.querySelectorAll(".habit-node").forEach(el => {
+        el.classList.toggle("selected", Number(el.dataset.num) === num);
+        if (Number(el.dataset.num) === num) el.classList.add("revealed");
+      });
+
+      const badge = document.getElementById("detailBadge");
+      badge.textContent = `習慣 ${habit.num} · ${group.title}`;
+      const colorMap = {
+        g1: ["#e0f2fe", "#0369a1"],
+        g2: ["#ede9fe", "#6d28d9"],
+        g3: ["#d1fae5", "#047857"],
+        g4: ["#fef3c7", "#b45309"]
+      };
+      badge.style.background = colorMap[group.id][0];
+      badge.style.color = colorMap[group.id][1];
+
+      document.getElementById("detailTitle").textContent = habit.keyword;
+      document.getElementById("detailOriginal").textContent = habit.original;
+      document.getElementById("detailTip").textContent = `💡 記憶與實踐撇步：${habit.tip}`;
+
+      const checkBtn = document.getElementById("detailCheckBtn");
+      const isDone = doneSet.has(num);
+      checkBtn.textContent = isDone ? "✅ 今日已完成（點擊取消）" : "⬜ 標記今日已完成";
+      checkBtn.classList.toggle("active", isDone);
+    }
+
+    function toggleDone(num) {
+      if (doneSet.has(num)) doneSet.delete(num);
+      else doneSet.add(num);
+      saveDone();
+      renderMindmapStates();
+      renderCards();
+      selectHabit(num);
+    }
+
+    function renderMindmapStates() {
+      document.querySelectorAll(".habit-node").forEach(el => {
+        const n = Number(el.dataset.num);
+        el.classList.toggle("done", doneSet.has(n));
+      });
+    }
+
+    function drawCurve(x1, y1, x2, y2, color) {
+      const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      const cx1 = x1 + (x2 - x1) * 0.45;
+      const cx2 = x2 - (x2 - x1) * 0.45;
+      path.setAttribute("d", `M ${x1} ${y1} C ${cx1} ${y1}, ${cx2} ${y2}, ${x2} ${y2}`);
+      path.setAttribute("fill", "none");
+      path.setAttribute("stroke", color);
+      path.setAttribute("stroke-width", "3");
+      path.setAttribute("stroke-opacity", "0.55");
+      svg.appendChild(path);
+    }
+
+    function initMindmap() {
+      const centerX = 580;
+      const centerY = 340;
+      const strokeColors = {
+        g1: "#0ea5e9",
+        g2: "#8b5cf6",
+        g3: "#10b981",
+        g4: "#f59e0b"
+      };
+
+      groups.forEach(g => {
+        // Line from center to branch
+        drawCurve(centerX, centerY, g.bx, g.by, strokeColors[g.id]);
+
+        const bEl = document.createElement("div");
+        bEl.className = `node branch-node ${g.id}`;
+        bEl.style.left = `${(g.bx / 1160) * 100}%`;
+        bEl.style.top = `${(g.by / 680) * 100}%`;
+        bEl.textContent = g.title;
+        canvas.appendChild(bEl);
+
+        g.habits.forEach(h => {
+          // Line from branch to habit
+          drawCurve(g.bx, g.by, h.x, h.y, strokeColors[g.id]);
+
+          const hEl = document.createElement("div");
+          hEl.className = `node habit-node ${g.id}`;
+          hEl.dataset.num = h.num;
+          hEl.style.left = `${(h.x / 1160) * 100}%`;
+          hEl.style.top = `${(h.y / 680) * 100}%`;
+
+          hEl.innerHTML = `
+            <div class="habit-head">
+              <span class="habit-num">習慣 ${h.num}</span>
+              <span class="habit-check" title="切換完成狀態">✓</span>
+            </div>
+            <div class="habit-keyword">${h.keyword}</div>
+            <div class="habit-brief">${h.brief}</div>
+          `;
+
+          hEl.addEventListener("click", (e) => {
+            if (e.target.classList.contains("habit-check")) {
+              toggleDone(h.num);
+            } else {
+              selectHabit(h.num);
+            }
+          });
+
+          canvas.appendChild(hEl);
+        });
+      });
+
+      renderMindmapStates();
+      selectHabit(1);
+    }
+
+    function renderCards() {
+      cardsGrid.innerHTML = "";
+      groups.forEach(g => {
+        const card = document.createElement("div");
+        card.className = `group-card ${g.id}`;
+        card.innerHTML = `<h3>${g.title}</h3>`;
+
+        g.habits.forEach(h => {
+          const isDone = doneSet.has(h.num);
+          const item = document.createElement("div");
+          item.className = "list-item";
+          item.innerHTML = `
+            <div class="list-item-top">
+              <span>習慣 ${h.num}｜${h.keyword}</span>
+              <span>${isDone ? "✅" : "⬜"}</span>
+            </div>
+            <div class="list-item-desc">${h.original}</div>
+          `;
+          item.addEventListener("click", () => {
+            if (document.body.classList.contains("recall-mode") && !item.classList.contains("revealed")) {
+              item.classList.add("revealed");
+            } else {
+              toggleDone(h.num);
+            }
+          });
+          card.appendChild(item);
+        });
+
+        cardsGrid.appendChild(card);
+      });
+    }
+
+    // View switching
+    const btnMindmap = document.getElementById("btnMindmap");
+    const btnCards = document.getElementById("btnCards");
+    const btnRecall = document.getElementById("btnRecall");
+    const btnReset = document.getElementById("btnReset");
+    const mindmapView = document.getElementById("mindmapView");
+    const cardsView = document.getElementById("cardsView");
+
+    btnMindmap.addEventListener("click", () => {
+      btnMindmap.classList.add("active");
+      btnCards.classList.remove("active");
+      mindmapView.classList.remove("hidden");
+      cardsView.classList.add("hidden");
+    });
+
+    btnCards.addEventListener("click", () => {
+      btnCards.classList.add("active");
+      btnMindmap.classList.remove("active");
+      cardsView.classList.remove("hidden");
+      mindmapView.classList.add("hidden");
+    });
+
+    btnRecall.addEventListener("click", () => {
+      const active = document.body.classList.toggle("recall-mode");
+      btnRecall.classList.toggle("active", active);
+      document.querySelectorAll(".revealed").forEach(el => el.classList.remove("revealed"));
+    });
+
+    btnReset.addEventListener("click", () => {
+      doneSet.clear();
+      saveDone();
+      renderMindmapStates();
+      renderCards();
+      selectHabit(selectedNum);
+    });
+
+    document.getElementById("detailCheckBtn").addEventListener("click", () => {
+      toggleDone(selectedNum);
+    });
+
+    initMindmap();
+    renderCards();
+    updateProgress();
+  </script>
+</body>
+</html>
